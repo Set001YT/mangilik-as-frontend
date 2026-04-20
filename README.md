@@ -70,6 +70,16 @@ Went with an orange/dark blue color scheme because:
 
 Used photos from Unsplash to keep it looking professional without copyright issues.
 
+## QA Testing
+
+Manual testing was performed to validate core user functionality.
+
+- Tested main user flows: menu browsing, filtering, cart, ordering
+- Verified form validation and user input handling
+- Checked UI behavior across different screen sizes (responsive design)
+- Tested interactive elements (buttons, navigation, cart updates)
+- Validated correct calculations in the shopping cart
+
 ## How to Run
 
 Just open `index.html` in any browser. All the CSS is inline so no external files needed. Bootstrap and other resources load from CDN.
