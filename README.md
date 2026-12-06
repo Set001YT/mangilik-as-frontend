@@ -8,7 +8,7 @@ A responsive, multi-page web application for a traditional Kazakh restaurant (**
 
 - **Live Application:** [Mangilik As on Netlify](https://restaurantmanagementsystemproject.netlify.app/) 
 - **QA Artifacts:** [QA_DOCUMENTATION.md](./QA_DOCUMENTATION.md) 
-- **Source Repository:** [GitHub — Set001YT](https://github.com/Set001YT/restaurantmanagementsystemproject)
+- **Source Repository:** [GitHub — Set001YT](https://github.com/Set001YT/mangilik-as-frontend)
 
 ---
 
