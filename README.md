@@ -1,134 +1,120 @@
-# Mangilik As - Restaurant Management System
+# Mangilik As — Restaurant Management Web Application
 
-## About the Project
+A responsive, multi-page web application for a traditional Kazakh restaurant (**"Mangilik As"** — *Eternal Food*), built with semantic HTML5, modern CSS3, Bootstrap 5.3, and Vanilla JavaScript. The platform provides interactive menu browsing, table reservations, online food ordering with persistent cart state, and an internal staff operations dashboard.
 
-This is my midterm project for the web development course. I built a restaurant website called "Mangilik As" that includes everything a modern restaurant needs - online ordering, table reservations, staff management, and more.
+---
 
-The name "Mangilik As" means "Eternal Food" in Kazakh, which reflects the timeless quality of good cuisine.
+## Live Demo & Documentation
 
-## What I Built
+- **Live Application:** [Mangilik As on Netlify](https://restaurantmanagementsystemproject.netlify.app/) 
+- **QA Artifacts:** [QA_DOCUMENTATION.md](./QA_DOCUMENTATION.md) 
+- **Source Repository:** [GitHub — Set001YT](https://github.com/Set001YT/restaurantmanagementsystemproject)
 
-The website has 6 main pages:
+---
 
-1. **Home Page** - First thing visitors see. Has a big hero image, some info about the restaurant's history, featured dishes in cards, and customer reviews at the bottom.
+## Application Architecture & Pages
 
-2. **Menu Page** - Shows all the food we serve. You can filter by category (appetizers, mains, desserts, drinks) or search for specific dishes. Each item has a photo, description, price, and an "Add to Cart" button. There's also a pricing comparison table at the bottom.
+The application consists of **6 interconnected pages** sharing a unified sticky navigation bar, responsive footer, and consistent design tokens:
 
-3. **Reservations** - Lets customers book a table. They pick a date, time slot, number of guests, and can even select which table they want from a visual layout. Added some notes about cancellation policies too.
+### 1. Home Page (`index.html`)
+- **Hero Section:** Full-width banner with primary Call-to-Action (CTA) routing to table reservations.
+- **Brand Story:** Overview of the restaurant's culinary heritage paired with interior photography.
+- **Featured Dishes:** Responsive card grid highlighting signature Kazakh dishes (*Kazakh Et*, *Kazy*, *Kuyrdak*) with pricing in KZT and quick menu navigation.
+- **Customer Testimonials:** Verified guest reviews with 5-star ratings.
 
-4. **Order Online** - Shopping cart page where people can order food for delivery or pickup. Shows their cart items, lets them change quantities, add special instructions, and checkout. Calculates tax and delivery fees automatically.
+### 2. Interactive Menu (`menu.html`)
+- **Category Filtering:** Instant client-side filtering across *All*, *Appetizers*, *Main Courses*, *Desserts*, and *Drinks*.
+- **Live Search:** Real-time, case-insensitive keyword search across dish titles and descriptions.
+- **Add-to-Cart Integration:** Direct item addition with visual feedback and state synchronization.
+- **Pricing Comparison Table:** Structured semantic data table summarizing portion sizes, preparation times, and prices.
 
-5. **Staff Dashboard** - Internal page for restaurant employees. Shows today's stats (orders, revenue, table occupancy), a queue of active orders, table status grid, and the staff schedule. Managers can accept orders, mark them ready, etc.
+### 3. Table Reservations (`reservations.html`)
+- **Booking Form:** Date picker, time slot selector, guest count input, and customer contact fields.
+- **Interactive Floor Layout:** Visual table selection interface allowing guests to choose preferred seating zones.
+- **Cancellation Policy & Validation:** Client-side form validation blocking empty required fields and invalid formats, paired with booking terms.
 
-6. **Contact & About** - Has our story, profiles of the chef team with photos, contact form, location info, customer reviews with ratings, and social media links.
+### 4. Online Ordering & Cart (`order.html`)
+- **Persistent Cart State:** Powered by browser `localStorage` so selected dishes and quantities survive page reloads.
+- **Dynamic Quantity Controls:** Increment (`+`), decrement (`-`), and item removal with automatic boundary handling.
+- **Real-Time Financial Calculations:** Automatic calculation of item subtotals, tax rates, and delivery/pickup fees.
+- **Checkout Flow:** Delivery vs. pickup toggle, special kitchen instructions field, and order confirmation state.
 
-## Technologies Used
+### 5. Staff Operations Dashboard (`staff.html`)
+- **Daily KPI Metrics:** Summary cards displaying active order count, daily revenue, and table occupancy percentage.
+- **Live Order Queue:** Interactive order management interface allowing staff to accept incoming orders and update statuses (`Pending` → `Preparing` → `Ready`).
+- **Table Status Grid & Staff Schedule:** Real-time visual map of occupied/available tables and a structured shift schedule table.
 
-- HTML5 (semantic tags like header, nav, section, footer)
-- CSS3 (Grid, Flexbox, media queries, animations)
-- Bootstrap 5.3 (for grid system and some utilities)
-- Vanilla JavaScript (for forms, filters, cart functionality)
+### 6. Contact & About (`contact.html`)
+- **Culinary Team:** Chef profiles styled with CSS Grid.
+- **Location & Hours:** Address details (`29 Satpayev St., Astana`), operating hours, and contact channels.
+- **Inquiry Form:** Validated contact form for customer feedback and event inquiries.
 
-## Key Features
+---
 
-- Fully responsive - works on desktop, tablet, and mobile
-- Interactive menu filtering and search
-- Real-time cart calculations
-- Form validation on all forms
-- Consistent navigation across all pages
-- Accessible color scheme with good contrast
-- Smooth hover effects and transitions
+## Tech Stack & Engineering Highlights
 
-## Technical Stuff I Implemented
+| Layer | Technologies & Implementation Details |
+| :--- | :--- |
+| **Markup** | Semantic **HTML5** (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`), accessible form labels, structured data tables |
+| **Styling** | **CSS3** (CSS Grid for multi-card layouts, Flexbox for alignment and navbars, CSS Custom Properties for color theming `#d4611e` / `#2c3e50`, keyframe transitions) |
+| **Framework** | **Bootstrap 5.3** (responsive 12-column grid system, utility classes, mobile-first breakpoints) |
+| **Client Logic** | **Vanilla JavaScript (ES6+)** — DOM manipulation, event delegation, array filtering/search, `localStorage` persistence, client-side form validation |
+| **Deployment** | **Netlify** — Continuous static hosting with instant asset delivery |
 
-**HTML:**
-- Used proper semantic elements everywhere
-- Two data tables (menu pricing and staff schedule)
-- Three working forms (reservations, ordering, contact)
-- Lists, images, links - all the basics
+### Responsive Breakpoints
+The layout is engineered and tested across standard device viewports:
+- **Desktop (`> 992px`):** Multi-column CSS Grid layouts, expanded horizontal navigation, full data tables.
+- **Tablet (`768px – 992px`):** Adaptive 2-column card grids, adjusted spacing and typography scaling.
+- **Mobile (`< 576px`):** Single-column stacked layouts, collapsible mobile navigation, touch-friendly controls.
 
-**CSS:**
-- CSS Grid for menu items, stats cards, team profiles, reviews
-- Flexbox for navbar, card layouts, form elements
-- Media queries at 992px, 768px, and 576px breakpoints
-- CSS variables for consistent colors
-- Sticky navbar with fixed positioning
-- Various hover effects and animations
+---
 
-**Bootstrap:**
-- Grid system (container, row, col classes)
-- Navbar component
-- Utility classes for spacing and alignment
-- Made sure everything is mobile-first
+## QA Testing & Verification
 
-## Design Choices
+This project was systematically tested from a manual QA perspective to ensure functional accuracy, data integrity, and cross-device compatibility. Full documentation is maintained in [QA_DOCUMENTATION.md](./QA_DOCUMENTATION.md).
 
-Went with an orange/dark blue color scheme because:
-- Orange (#d4611e) = warmth, appetite, energy
-- Dark blue (#2c3e50) = trust, professionalism
-- Creates good contrast and looks modern
+- **Functional & State Testing:** Verified cart persistence across sessions (`localStorage`), real-time tax/delivery math, and dynamic menu search/filtering combinations.
+- **Form & Boundary Testing:** Validated required fields, negative/zero guest counts, and edge cases across reservation, order, and contact forms.
+- **Responsive & Cross-Browser UI Testing:** Inspected layout behavior in Chrome DevTools across Desktop (`1440×900`), Tablet (`768×1024`), and Mobile (`375×812`) viewports to eliminate horizontal overflow and layout shifts.
 
-Used photos from Unsplash to keep it looking professional without copyright issues.
-
-## QA Testing
-
-Manual testing was performed to validate core user functionality.
-
-- Tested main user flows: menu browsing, filtering, cart, ordering
-- Verified form validation and user input handling
-- Checked UI behavior across different screen sizes (responsive design)
-- Tested interactive elements (buttons, navigation, cart updates)
-- Validated correct calculations in the shopping cart
-
-## How to Run
-
-Just open `index.html` in any browser. All the CSS is inline so no external files needed. Bootstrap and other resources load from CDN.
-
-## Live Demo
-https://restaurantmanagementsystemproject.netlify.app/
+---
 
 ## Project Structure
-mangilik-as/
-├── index.html          (Home page)
-├── menu.html           (Interactive menu)
-├── reservations.html   (Booking system)
-├── order.html          (Online ordering)
-├── staff.html          (Staff dashboard)
-├── contact.html        (About & contact)
-└── README.md          (This file)
+```
+mangilik-as-frontend/
+├── index.html              # Home page (hero, story, featured dishes, reviews)
+├── menu.html               # Interactive menu with category filters & live search
+├── reservations.html       # Table booking form & visual seating layout
+├── order.html              # Shopping cart, real-time calculations & checkout
+├── staff.html              # Internal staff dashboard, order queue & shift schedule
+├── contact.html            # Chef profiles, location info & contact inquiry form
+├── QA_DOCUMENTATION.md     # Manual test cases, UI checklist & bug reports
+└── README.md               # Project documentation
+```
 
-## Challenges I Faced
+---
 
-The hardest part was making the staff dashboard look clean while showing so much information. Also spent a lot of time getting the cart calculations right on the order page.
+## Local Setup
 
-Making everything responsive was tricky too - had to reorganize layouts quite a bit for mobile screens.
+1. **Clone the repository:**
+```bash
+git clone https://github.com/Set001YT/mangilik-as-frontend.git
+cd mangilik-as-frontend
+```
 
-## Future Improvements
+2. **Run locally:**
+Open index.html directly in any modern browser, or launch via VS Code Live Server extension (http://127.0.0.1:5500). 
+No build step or external package installation is required.
 
-If I had more time, I'd add:
-- Actual backend integration (right now it's all frontend)
-- User authentication for the staff page
-- Real payment processing
-- Database for menu items and orders
-- Email notifications for reservations
+## Future Roadmap
 
-But for a midterm project focusing on HTML/CSS/Bootstrap, I think it covers everything well.
+- **Full-Stack Integration:** Connect the frontend SPA to the [Kazakh Restaurant REST API](https://github.com) (`Node.js / Express / MongoDB`) for real database persistence, JWT authentication, and RBAC-protected staff/admin routes.
+- **Payment Gateway:** Integrate online payment processing for delivery orders.
+- **Automated E2E Tests:** Add Playwright or Cypress end-to-end test suites covering critical checkout and reservation flows.
 
-## Course Requirements Met
 
-✓ 5+ pages (made 6)
-✓ Navigation on all pages
-✓ Semantic HTML5
-✓ Tables (2 tables - pricing and schedule)
-✓ Forms (3 forms - all with validation)
-✓ CSS with classes/IDs
-✓ Flexbox and Grid layouts
-✓ Positioning techniques
-✓ Media queries for responsiveness
-✓ Bootstrap grid system
-✓ Bootstrap utilities
-✓ Published online
-✓ Clean, indented code
+## Author
 
-Made with ☕ and lots of debugging for Web Technologies Course
-https://restaurantmanagementsystemproject.netlify.app/
+- **Name:** Asset Iglikov
+- **Education:** B.Sc. in Software Engineering, Astana IT University (AITU)
+- **GitHub:** [Set001YT](https://github.com/Set001YT)
