@@ -108,7 +108,7 @@ No build step or external package installation is required.
 
 ## Future Roadmap
 
-- **Full-Stack Integration:** Connect the frontend SPA to the [Kazakh Restaurant REST API](https://github.com) (`Node.js / Express / MongoDB`) for real database persistence, JWT authentication, and RBAC-protected staff/admin routes.
+- **Backend & Database Integration:** Connect the frontend to a Node.js/Express REST API with MongoDB for persistent menu management, user authentication, and real-time order tracking.
 - **Payment Gateway:** Integrate online payment processing for delivery orders.
 - **Automated E2E Tests:** Add Playwright or Cypress end-to-end test suites covering critical checkout and reservation flows.
 
