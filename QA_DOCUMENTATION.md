@@ -9,7 +9,7 @@ This document contains manual testing artifacts, UI/UX verification checklists, 
 | ID | Page / Module | Test Scenario | Expected Result | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **UI-01** | Navigation | Click all links in the sticky navbar across all 6 pages (`Home`, `Menu`, `Reservations`, `Order`, `Staff`, `Contact`) | All pages load properly without 404 errors; active navigation state updates correctly | Pass |
-| **UI-02** | Responsiveness | Verify layout on Desktop (`1440px`), Tablet (`768px`), and Mobile (`375px`) viewports | No horizontal scroll; CSS Grid/Flexbox cards stack cleanly; navbar collapses into a mobile menu | Not Verified |
+| **UI-02** | Responsiveness | Verify layout on Desktop (`1440px`), Tablet (`768px`), and Mobile (`375px`) viewports | No horizontal scroll; CSS Grid/Flexbox cards stack cleanly; navbar collapses into a mobile menu | Fail (See BUG-01) |
 | **UI-03** | Menu Page | Filter dishes by category (`Appetizers`, `Mains`, `Desserts`, `Drinks`) | Only dishes matching the selected category are displayed | Pass |
 | **UI-04** | Menu Page | Search dishes using partial text and case-insensitive queries (e.g., `"kazy"`, `"KUYRDAK"`) | Matching menu items render dynamically without page reload | Pass |
 | **UI-05** | Shopping Cart | Add multiple dishes to the cart and verify persistence after page refresh | Cart items and quantities remain saved via `localStorage` | Pass |
@@ -57,12 +57,12 @@ This document contains manual testing artifacts, UI/UX verification checklists, 
   1. Scroll vertically through the Home Page hero section and featured dish cards.
   2. Navigate to `staff.html` and inspect the staff schedule table and table status grid.
 * **Expected Result:** All images scale proportionally without overflow; data tables either stack or scroll horizontally within their container without breaking page width.
-* **Actual Result:** Manual verification results at the specified viewport size were not documented. The `staff.html` stylesheet defines responsive CSS breakpoints at `992px`, `768px`, and `576px`.
-* **Status:** Not Verified
+* **Actual Result:** Desktop (`1440px`) and Tablet (`768px`) layouts render properly. On Mobile viewports narrower than `375px`, the **Staff Schedule** table on `staff.html` overflows the screen width, causing horizontal scrolling (logged as `BUG-01`).
+* **Status:** Fail
 
 ---
 
-## 3. Sample Bug Reports
+## 3. Bug Reports
 
 ### BUG-01: Staff Schedule Table Overflows Viewport on Small Mobile Screens (`320px–375px`)
 * **Severity:** Minor
